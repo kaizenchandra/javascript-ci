@@ -1,0 +1,133 @@
+:root {
+  --ink: #153c32;
+  --muted: #546761;
+  --line: #dfe5df;
+  --green: #126148;
+  --paper: #fafbf8;
+  --columns: minmax(0, 2fr) 23% 22% 76px;
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, h1, p, ul { margin: 0 }
+[hidden], #notice:empty { display: none !important }
+a { text-decoration: none; color: inherit }
+button, input, select { color: inherit; font: inherit; background: none; border: none; padding: 0; min-width: 0 }
+button, select { cursor: pointer }
+button:disabled, select:disabled, input:disabled { opacity: .6; cursor: wait }
+:focus-visible, .search:focus-within { outline: 3px solid #2874ad; outline-offset: 2px }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; flex: none }
+.symbols { position: absolute; width: 0; height: 0 }
+.wrap { width: min(1120px, 90%); margin: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.bar, .brand, nav, nav button, .api, label, .summary, .identity, .league { display: flex; align-items: center }
+.bar { height: 76px; gap: 6% }
+.brand { font: bold 32px Georgia, serif; letter-spacing: -1.5px; gap: 5px }
+nav { height: 100%; gap: 30px }
+nav button, .api { font-weight: 600; gap: 7px; font-size: 15px }
+nav button { height: 100%; position: relative; color: var(--muted) }
+nav button[aria-pressed=true], nav button:hover { color: var(--green) }
+nav button[aria-pressed=true]::after { content: ""; background: currentColor; position: absolute; inset: auto 0 -1px; height: 3px }
+#count { background: #edf2ed; padding: 2px 7px; border-radius: 8px; font-size: 12px }
+.api { margin-left: auto; border: 1px solid #b9c9c0; padding: 9px 15px; border-radius: 8px; font-size: 14px }
+.api:hover, .save:hover { background: #e4efe8 }
+.hero { background: #f6f3e6; border-bottom: 1px solid #e5e4d6; overflow: hidden }
+.hero .wrap { position: relative; isolation: isolate; padding: 52px 0 58px }
+.hero .wrap::after { content: ""; position: absolute; inset: 14px -8% 0 40%; background: url(campus.svg) right bottom / contain no-repeat; z-index: -1 }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.045em; line-height: 1.12 }
+h1 { font-size: clamp(42px, 5vw, 66px); font-weight: 500 }
+.hero p { margin-top: 12px; font-size: 18px; color: #415a50 }
+.content { padding: 32px 0 72px }
+form[role=search] { display: grid; grid-template-columns: 1fr 21% 17%; gap: 14px }
+label { position: relative; min-width: 0; font-size: 15px }
+form label { border-radius: 10px; border: 1px solid #bac8c0; background: white; height: 52px }
+form label:hover { border-color: var(--green) }
+.search { padding: 0 17px; gap: 12px; color: var(--muted) }
+.search svg { width: 22px; height: 22px }
+input, select { width: 100%; height: 100%; border-radius: inherit; color: var(--ink) }
+input:focus-visible { outline: none }
+input::placeholder { color: #657570 }
+select { appearance: none; font-weight: 500; padding: 0 38px 0 16px; text-overflow: ellipsis }
+label svg { pointer-events: none }
+select + svg { position: absolute; right: 14px; width: 17px }
+.summary { justify-content: space-between; margin: 21px 0 12px }
+.summary label { font-size: 14px; color: #40574e }
+.summary select { padding: 0 22px 0 27px; height: 40px }
+.summary svg { position: absolute; width: 18px; right: 0 }
+.summary svg:first-child { left: 0 }
+#total { font-size: 18px; letter-spacing: -.4px }
+#columns, .profile { display: grid; grid-template-columns: var(--columns); padding: 0 24px; text-align: left; align-items: center }
+#columns { background: #edf2ec; border: 1px solid var(--line); border-radius: 12px 12px 0 0; height: 43px; font-size: 12px; font-weight: 600; letter-spacing: .09em; color: var(--muted); text-transform: uppercase }
+ul { padding: 0; list-style: none; background: white; border: 1px solid var(--line); border-top: none; border-radius: 0 0 12px 12px }
+li { position: relative }
+li + li { border-top: 1px solid var(--line) }
+.profile { width: 100%; min-height: 86px; padding-block: 15px; overflow-wrap: anywhere }
+.profile:hover { background: #f3f8f3 }
+.profile:focus-visible { outline-offset: -3px }
+.identity { gap: 16px; padding-right: 14px }
+.shield { flex: none; width: 42px; height: 46px; background: #a7293c; color: white; font: bold 17px/42px Georgia, serif; text-align: center; clip-path: polygon(0 0,100% 0,100% 62%,90% 78%,50% 100%,10% 78%,0 62%); position: relative }
+.shield::after { content: ""; position: absolute; inset: 4px; background: #ffffffbf; clip-path: polygon(0 0,100% 0,100% 63%,90% 78%,50% 100%,10% 78%,0 63%,0 0,3% 3%,3% 62%,13% 76%,50% 96%,87% 76%,97% 62%,97% 3%,3% 3%) }
+.color-0 { background: #293d71 }
+.color-1 { background: #223963; color: #ffb681 }
+.color-2 { background: #862637 }
+.color-3 { background: #155a43 }
+.color-4 { background: #242d37; color: #ffdb69 }
+.color-5 { background: #a7491f }
+.color-6 { color: #ffe493 }
+b { font-weight: 600; letter-spacing: -.25px; color: #192f29 }
+small { display: block; color: var(--muted); margin-top: 3px; font-size: 14px }
+.team { font-size: 15px; color: #31453e; padding-right: 8px }
+.league { justify-self: start; font-size: 13px; font-weight: 600; background: #f2edfa; color: #604086; border-radius: 6px; padding: 4px 10px }
+[data-name="Big 12"] { background: #fbeceb; color: #983638 }
+[data-name="Big Ten"] { background: #e7f1fe; color: #205790 }
+[data-name="Pac-12"] { background: #dff3ef; color: #156056 }
+.arrow { justify-self: end; color: #64726e }
+.save { position: absolute; top: 50%; transform: translateY(-50%); right: 56px; width: 44px; height: 44px; color: #5a7068; border-radius: 50%; display: grid; place-items: center }
+.save[aria-pressed=true] svg { fill: var(--green); color: var(--green) }
+#empty, #notice { text-align: center; padding: 28px 0 }
+.primary { background: var(--green); color: white; padding: 12px 18px; border-radius: 8px; display: inline-block; margin-top: 16px }
+.primary:hover { background: var(--ink) }
+dialog { color: inherit; border: none; border-radius: 16px; padding: 32px; width: min(460px, 94%); overflow-wrap: anywhere }
+dialog::backdrop { background: #10292188 }
+dialog button { position: absolute; right: 8px; top: 8px; font-size: 28px; width: 44px; height: 44px }
+dialog button:hover { background: var(--paper) }
+h2 { margin: 10px 14px 8px 0; font-size: 32px }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 16px; border-top: 1px solid var(--line); padding-top: 22px }
+dt, dialog p { color: var(--muted) }
+dd { margin: 0; text-align: right }
+@media (max-width: 960px) {
+  .hero .wrap { padding: 40px 0 }
+  .hero p { font-size: 16px; max-width: 43% }
+  form[role=search] { grid-template-columns: 1fr 185px 145px }
+  .wrap { width: 93% }
+  #columns, .profile { padding-inline: 14px }
+  .save { right: 38px }
+  .identity { gap: 10px }
+}
+@media (max-width: 740px) {
+  .bar { height: auto; flex-wrap: wrap; padding-top: 12px }
+  .brand { font-size: 28px }
+  nav { order: 3; width: 100%; height: 50px; gap: 24px }
+  .hero .wrap { padding: 26px 0 108px }
+  .hero .wrap::after { inset: auto -5% 0 0; height: 100px }
+  .hero p { max-width: none; margin-top: 6px; font-size: 15px }
+  h1 { font-size: 38px }
+  .content { padding-top: 20px }
+  form[role=search] { grid-template-columns: 56fr 44fr; gap: 10px }
+  form label { height: 46px }
+  input, select { font-size: 16px }
+  form select { padding: 0 27px 0 10px; font-size: 14px }
+  form select + svg { right: 8px }
+  .search { grid-column: span 2 }
+  .summary { margin: 12px 0 6px }
+  .summary select { font-size: 14px }
+  #columns, .arrow { display: none }
+  ul { border-top: 1px solid var(--line); border-radius: 12px }
+  .profile { grid-template-columns: auto 1fr; padding-right: 48px; row-gap: 7px }
+  .identity { grid-column: span 2; padding: 0 }
+  .team { margin-left: 52px; font-size: 13px }
+  .league { font-size: 12px; padding: 2px 6px }
+  .save { right: 4px }
+  dialog { padding: 22px }
+}
